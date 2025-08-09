@@ -1,0 +1,7 @@
+# Ignorar o ambiente virtual
+venv/
+*.pyc
+
+# Ignorar arquivos sensíveis
+.env
+meu_projeto/settings.py

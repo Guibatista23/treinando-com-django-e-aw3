@@ -1,0 +1,21 @@
+<h1>Lista de Produtos</h1>
+
+{% for produto in produtos %}
+    <div>
+        <h3>{{ produto.nome }}</h3>
+        <p>{{ produto.descricao }}</p>
+        {% if produto.imagem %}
+            <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}" width="150">
+        {% endif %}
+        <a href="{% url 'produto_update' produto.pk %}">Editar</a>
+        <a href="{% url 'produto_delete' produto.pk %}">Excluir</a>
+    </div>
+    <hr>
+{% endfor %}
+
+<h2>Adicionar novo produto</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Adicionar</button>
+</form>
